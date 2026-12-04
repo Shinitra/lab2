@@ -13,3 +13,8 @@ jobs:
 
       - name: Check README exists
         run: test -f README.md && echo "README OK"
+
+      - name: Use secret safely
+        env:
+          MY_MESSAGE: ${{ secrets.MY_MESSAGE }}
+        run: echo "Secret length is ${#MY_MESSAGE}"
